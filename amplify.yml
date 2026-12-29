@@ -1,0 +1,15 @@
+# Static site build spec with no build step.
+# Publish root: "." means Amplify publishes the repository root.
+# All files under that publish root are included with "**/*".
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "No build step; publish root is the repository root."
+  artifacts:
+    baseDirectory: .
+    files:
+      - '**/*'
+  cache:
+    paths: []
