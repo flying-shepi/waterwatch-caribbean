@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaterWatch Caribbean - Community Water Leak &amp; Outage Reports</title>
+<meta name="description" content="WaterWatch Caribbean is a crowdsourced app for reporting water leaks, outages and low pressure in Trinidad and Tobago and the wider Caribbean, so crews fix first what hurts most. Built for the AWS Amplify Your Ideas hackathon, Social Good category.">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data-client.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" width="34" height="34" role="img" aria-label="WaterWatch Caribbean droplet logo">
+      <path d="M12 2c4 5 7 8.2 7 12a7 7 0 0 1-14 0c0-3.8 3-7 7-12z" fill="#1e88e5"/>
+      <path d="M9.4 14.6a2.6 2.6 0 0 0 2.6 2.6" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="brand-title">WaterWatch Caribbean</p>
+      <p class="tagline">Crowdsourced water leak &amp; outage reporting for Caribbean communities</p>
+    </div>
+  </div>
+  <nav aria-label="Primary">
+    <a href="#report">Report</a>
+    <a href="#map">Map</a>
+    <a href="#reports">Reports</a>
+    <a href="#stats">Stats</a>
+  </nav>
+  <span class="badge">Social Good - AWS Amplify</span>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Report water leaks and outages so crews fix first what hurts most.</h1>
+    <p>When a pipe bursts or taps run dry, the first few hours matter. WaterWatch Caribbean lets neighbours flag leaks, outages, low pressure and burst mains in seconds, confirm each other's reports, and give water crews a ranked list of where the pain is worst - starting in Trinidad and Tobago, built for every Caribbean community.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#report">Report a problem</a>
+      <a class="btn btn-secondary" href="#reports">See community reports</a>
+    </div>
+    <p class="note small" id="data-mode-note">Demo data is stored only in your browser (localStorage) and is not sent anywhere.</p>
+  </section>
+
+  <section id="stats" class="stats-grid" aria-label="Community statistics">
+    <div class="stat-card"><p class="stat-value" id="stat-total">0</p><p class="stat-label">Total reports</p></div>
+    <div class="stat-card"><p class="stat-value" id="stat-open">0</p><p class="stat-label">Open reports</p></div>
+    <div class="stat-card"><p class="stat-value" id="stat-resolved">0</p><p class="stat-label">Resolved</p></div>
+    <div class="stat-card"><p class="stat-value" id="stat-confirmations">0</p><p class="stat-label">Confirmations</p></div>
+    <div class="stat-card"><p class="stat-value" id="stat-avg-severity">0</p><p class="stat-label">Avg severity (1-5)</p></div>
+  </section>
+
+  <div class="layout">
+    <section id="report" class="card" aria-labelledby="report-title">
+      <h2 id="report-title">Report a problem</h2>
+      <form id="report-form" novalidate>
+        <div class="field">
+          <label for="f-type">Problem type</label>
+          <select id="f-type" name="type">
+            <option value="leak">Leak</option>
+            <option value="outage">No water / outage</option>
+            <option value="low-pressure">Low pressure</option>
+            <option value="burst-main">Burst main</option>
+            <option value="contamination">Possible contamination</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-area">Area</label>
+          <select id="f-area" name="area">
+            <option value="Port of Spain">Port of Spain</option>
+            <option value="San Fernando">San Fernando</option>
+            <option value="Arima">Arima</option>
+            <option value="Chaguanas">Chaguanas</option>
+            <option value="Point Fortin">Point Fortin</option>
+            <option value="Diego Martin">Diego Martin</option>
+            <option value="Sangre Grande">Sangre Grande</option>
+            <option value="Tobago - Scarborough">Tobago - Scarborough</option>
+            <option value="Other Caribbean community">Other Caribbean community</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-location">Street or landmark</label>
+          <input id="f-location" name="location" type="text" required placeholder="e.g. Corner of Mucurapo Road and Ariapita Avenue" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-severity">Severity (1 = minor, 5 = emergency)</label>
+          <input id="f-severity" name="severity" type="range" min="1" max="5" value="3" step="1">
+          <output id="severity-out" for="f-severity">3</output>
+        </div>
+        <div class="field">
+          <label for="f-households">Households affected (estimate)</label>
+          <input id="f-households" name="households" type="number" min="1" step="1" placeholder="e.g. 12">
+        </div>
+        <div class="field">
+          <label for="f-description">What are you seeing?</label>
+          <textarea id="f-description" name="description" rows="4" required maxlength="500" placeholder="Describe the leak or outage, how long it has been happening, and any danger to people or property."></textarea>
+        </div>
+        <div class="field">
+          <label for="f-name">Your name (optional)</label>
+          <input id="f-name" name="name" type="text" placeholder="Leave blank to report anonymously" autocomplete="name">
+        </div>
+        <button class="btn btn-primary" type="submit">Submit report</button>
+        <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="map" class="card" aria-labelledby="map-title">
+      <h2 id="map-title">Community map</h2>
+      <div id="map-board" class="map-board" role="region" aria-label="Approximate map of report pins grouped by area, not GPS locations"></div>
+      <ul class="legend" aria-label="Report status legend">
+        <li><span class="dot dot-reported" aria-hidden="true"></span>Reported</li>
+        <li><span class="dot dot-acknowledged" aria-hidden="true"></span>Acknowledged</li>
+        <li><span class="dot dot-in-progress" aria-hidden="true"></span>In progress</li>
+        <li><span class="dot dot-resolved" aria-hidden="true"></span>Resolved</li>
+      </ul>
+      <p class="note small">Pins are approximate by area, not GPS coordinates. Always treat a burst main or suspected contamination as an emergency and contact your local water authority.</p>
+    </section>
+  </div>
+
+  <section id="reports" class="card" aria-labelledby="reports-title">
+    <h2 id="reports-title">Community reports</h2>
+    <div class="controls">
+      <div class="control">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Search area, street or description" autocomplete="off">
+      </div>
+      <div class="control">
+        <label for="filter-type">Type</label>
+        <select id="filter-type">
+          <option value="all">All types</option>
+          <option value="leak">Leak</option>
+          <option value="outage">No water / outage</option>
+          <option value="low-pressure">Low pressure</option>
+          <option value="burst-main">Burst main</option>
+          <option value="contamination">Possible contamination</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="all">All statuses</option>
+          <option value="reported">Reported</option>
+          <option value="acknowledged">Acknowledged</option>
+          <option value="in-progress">In progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="newest">Newest first</option>
+          <option value="severity">Severity (high to low)</option>
+          <option value="confirmations">Most confirmations</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button type="button" id="export-json">Export JSON</button>
+        <button type="button" id="export-csv">Export CSV</button>
+        <button type="button" id="reset-demo">Reset demo data</button>
+      </div>
+    </div>
+    <div id="report-list" class="report-list" aria-live="polite"></div>
+    <p id="empty-msg" hidden>No reports match your filters yet. Be the first to report a problem using the form above.</p>
+  </section>
+
+  <section class="card how-it-works" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol class="steps">
+      <li><strong>Report</strong> - Tell us the type, area, landmark, severity and roughly how many households are affected. No account needed.</li>
+      <li><strong>Confirm</strong> - Neighbours confirm reports they can see too, so real, widespread problems rise to the top.</li>
+      <li><strong>Track to resolved</strong> - Watch each report move from reported to acknowledged to in progress to resolved as crews respond.</li>
+    </ol>
+    <p class="note">For water utilities and disaster response teams: use the export buttons above to download a triage list sorted by severity x households affected, so crews fix first what hurts most.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Built for AWS Amplify Your Ideas (#social-good). Demo - verify emergencies with your local water authority. No personal data leaves this browser.</p>
+</footer>
+</body>
+</html>
