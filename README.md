@@ -1,12 +1,12 @@
 # WaterWatch Caribbean
 
-Crowdsourced water leak and outage reporting for Caribbean communities, starting with Trinidad and Tobago.
-
-**Live app:** TBD — placeholder, to be filled in after the AWS Amplify deployment (no URL is claimed here yet)
-**Category:** Social Good · `#social-good`
-**Event:** AWS Amplify Your Ideas hackathon
-**Stack:** Static HTML / CSS / JavaScript — no build step, no dependencies
-**Status:** Working front-end demo; Amplify Gen 2 shared-backend code (AppSync + DynamoDB) prepared and verified locally, **not deployed yet** — without a deployed backend the app runs on browser-only data. Not affiliated with, endorsed by, or connected to any water authority or utility.
+- **Live app:** https://waterwatch-caribbean-7oxxr0.amplify.app
+- **Demo video:** https://youtu.be/rx1ArPZOEBc
+- **Source:** https://github.com/flying-shepi/waterwatch-caribbean
+- **Category:** Social Good #social-good
+- **Event:** AWS Amplify Your Ideas hackathon
+- **Stack:** Static HTML/CSS/JavaScript, no build step
+- **Status:** Working front-end demo live on Amplify Hosting; Amplify Gen 2 shared-backend code (AppSync + DynamoDB) prepared and verified locally, not deployed yet; without a deployed backend the app runs on browser-only data; not affiliated with any water authority or utility.
 
 ---
 
@@ -72,7 +72,7 @@ To reset the demo, clear the site's localStorage in your browser's developer too
     ├── submission-draft.md       # Builder Center article + checklist + video script
     ├── backend-evaluation.md     # Gen 2 cost/workload assessment, local verification
     ├── waterwatch-demo.mp4       # Demo video (< 3 min, captions burned in + .srt)
-    └── agent-toolkit-proof.md    # Placeholder — proof of Amplify skill use
+    └── agent-toolkit-proof.md    # Agent Toolkit proof (completed 2026-12-30)
 ```
 
 ## Architecture
@@ -131,18 +131,11 @@ aws agent-toolkit add-skill --skill-name aws-amplify
 # 4. Verify the public URL printed by the deploy step
 ```
 
-Do not treat this section as a tested transcript. It documents the intended workflow; the owner must run it and record the real output.
+Step 1 was run for real on 2026-12-30 (after the initial console deployment) for deployment verification and the submission audit; the transcript is in `docs/agent-toolkit-proof.md`. Steps 3–4 were not used to deploy this app.
 
 ## Proof of Amplify skill
 
-This repository does **not** contain fabricated proof. `docs/agent-toolkit-proof.md` is a placeholder until the owner runs the steps above.
-
-What to capture when you do:
-
-- Terminal output of `aws agent-toolkit add-skill --skill-name aws-amplify`.
-- Output of `list-installed-skills`, if your CLI version provides it.
-- A screenshot of the skill listed and/or the successful deploy.
-- Save the text to `docs/agent-toolkit-proof.md` and describe the process in the submission write-up.
+The `aws-amplify` v3 skill was installed on 2026-12-30 via the official command `aws agent-toolkit add-skill --skill-name aws-amplify`, **after** the initial app build and deployment. I used it afterward for deployment verification and the submission audit. It did not build the original app. See [docs/agent-toolkit-proof.md](docs/agent-toolkit-proof.md).
 
 ## Cost
 
@@ -165,7 +158,7 @@ Expected cost is **0 USD** within free tiers for a small pilot: Amplify Hosting 
 
 ## Roadmap
 
-- [ ] Deploy to Amplify and add the live URL to this README.
+- [x] Deploy to Amplify and add the live URL to this README.
 - [x] Write Gen 2 shared-backend code (AppSync + DynamoDB) with localStorage fallback; typecheck + unit tests pass locally.
 - [ ] Deploy the backend, verify `amplify_outputs.json`, DynamoDB billing mode, and two-browser sharing.
 - [ ] Photo uploads to S3 with pre-signed URLs.
