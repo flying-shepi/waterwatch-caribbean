@@ -1,0 +1,22 @@
+{
+  "name": "waterwatch-caribbean",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Crowdsourced water leak and outage reporting for Caribbean communities: static frontend with optional AWS Amplify Gen 2 shared backend (AppSync + DynamoDB).",
+  "scripts": {
+    "sandbox": "npx ampx sandbox",
+    "sandbox:delete": "npx ampx sandbox delete",
+    "typecheck:backend": "tsc -p amplify/tsconfig.json --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.13.0",
+    "@aws-amplify/backend-cli": "^1.4.0",
+    "aws-cdk-lib": "^2.160.0",
+    "constructs": "^10.3.0",
+    "typescript": "^5.6.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0"
+  }
+}
